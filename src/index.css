@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
-/* Global colour palette */
-
 @theme {
+  /* Background colours */
   --color-background: #07090f;
   --color-surface: #101522;
 
+  /* Accent colours */
   --color-primary: #3b82f6;
   --color-primary-hover: #60a5fa;
 
+  /* Text colours */
   --color-heading: #f8fafc;
   --color-muted: #94a3b8;
 
+  /* Effects */
   --color-glow: #10275a;
   --color-glass-border: #ffffff1a;
-}
 
-/* Global settings */
+  /* Typography */
+  --font-heading: "Space Grotesk Variable", sans-serif;
+  --font-body: "Inter Variable", sans-serif;
+  --font-code: "JetBrains Mono Variable", monospace;
+}
 
 @layer base {
   html {
@@ -26,8 +31,13 @@
   body {
     background-color: var(--color-background);
     color: var(--color-heading);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 
   button {
