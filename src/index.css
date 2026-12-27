@@ -25,8 +25,13 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
   }
+  :focus-visible {
+  outline: 2px solid var(--color-primary-hover);
+  outline-offset: 4px;
+}
 
   body {
     background-color: var(--color-background);
@@ -54,4 +59,74 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/* ==============================
+   Background grid
+================================ */
+
+.background-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 80%
+  );
+}
+
+
+/* ==============================
+   Glassmorphism
+================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==============================
+   Glass hover effect
+================================ */
+
+.glass-hover {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.07);
+
+  border-color: rgba(59, 130, 246, 0.4);
+
+  box-shadow: 0 8px 35px rgba(59, 130, 246, 0.12);
+}
+
+
+/* ==============================
+   Blue glow effect
+================================ */
+
+.blue-glow {
+  box-shadow: 0 0 35px rgba(59, 130, 246, 0.25);
 }
