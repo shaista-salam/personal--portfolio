@@ -1,43 +1,50 @@
 function Logo() {
+
   return (
+
     <a
       href="#home"
-      className="group flex items-center gap-3"
       aria-label="Shaista Salam - Home"
+      className="group flex items-center gap-3"
     >
+
       {/* Monogram */}
 
-      <div className="relative flex items-center
-                      justify-center w-11 h-11
-                      rounded-xl bg-heading
-                      transition-all duration-300
+      <div className="relative w-10 h-10
+                      bg-heading flex
+                      items-center justify-center
+                      transition-colors duration-300
                       group-hover:bg-primary">
 
         <span className="font-heading font-bold
-                         text-xl tracking-[-0.1em]
-                         text-background pr-1">
+                         text-white text-base
+                         tracking-[-0.1em]">
+
           SS
+
         </span>
 
-        <span className="absolute bottom-2 right-2
-                         w-1.5 h-1.5 rounded-full
-                         bg-primary
+        <span className="absolute bottom-1 right-1
+                         w-1.5 h-1.5 bg-primary
                          group-hover:bg-heading
-                         transition-colors duration-300">
-        </span>
+                         transition-colors duration-300"
+        />
 
       </div>
 
-      {/* Full name */}
+      {/* Branding */}
 
       <span className="hidden sm:block
-                       font-heading text-lg
-                       font-semibold tracking-tight
-                       text-heading">
-        Shaista Salam
+                       font-code text-[11px]
+                       tracking-[0.18em]
+                       uppercase text-muted">
+
+        Portfolio
+
       </span>
 
     </a>
+
   )
 }
 

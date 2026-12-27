@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Background colours */
-  --color-background: #07090f;
-  --color-surface: #101522;
+  /* Background */
 
-  /* Accent colours */
-  --color-primary: #3b82f6;
-  --color-primary-hover: #60a5fa;
+  --color-background: #f5f2eb;
+  --color-surface: #ebe8e1;
 
-  /* Text colours */
-  --color-heading: #f8fafc;
-  --color-muted: #94a3b8;
+  /* Primary colours */
 
-  /* Effects */
-  --color-glow: #10275a;
-  --color-glass-border: #ffffff1a;
+  --color-primary: #ed482b;
+  --color-primary-hover: #d63b20;
 
-  /* Typography */
+  /* Typography colours */
+
+  --color-heading: #171614;
+  --color-muted: #575550;
+
+  /* Borders */
+
+  --color-border: #c8c5be;
+
+  /* Fonts */
+
   --font-heading: "Space Grotesk Variable", sans-serif;
   --font-body: "Inter Variable", sans-serif;
   --font-code: "JetBrains Mono Variable", monospace;
 }
 
 @layer base {
+
   html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
   }
-  :focus-visible {
-  outline: 2px solid var(--color-primary-hover);
-  outline-offset: 4px;
-}
 
   body {
     background-color: var(--color-background);
@@ -51,82 +52,26 @@
 
   ::selection {
     background-color: var(--color-primary);
-    color: white;
+    color: #171614;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
   }
-}
-
-/* ==============================
-   Background grid
-================================ */
-
-.background-grid {
-  background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px
-    );
-
-  background-size: 70px 70px;
-
-  mask-image: radial-gradient(
-    ellipse at center,
-    black 10%,
-    transparent 80%
-  );
-}
-
-
-/* ==============================
-   Glassmorphism
-================================ */
-
-.glass {
-  background: rgba(255, 255, 255, 0.04);
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-}
-
-
-/* ==============================
-   Glass hover effect
-================================ */
-
-.glass-hover {
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.glass-hover:hover {
-  background: rgba(255, 255, 255, 0.07);
-
-  border-color: rgba(59, 130, 246, 0.4);
-
-  box-shadow: 0 8px 35px rgba(59, 130, 246, 0.12);
-}
-
-
-/* ==============================
-   Blue glow effect
-================================ */
-
-.blue-glow {
-  box-shadow: 0 0 35px rgba(59, 130, 246, 0.25);
 }

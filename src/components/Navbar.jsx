@@ -1,5 +1,9 @@
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useState, useEffect } from 'react'
+
+import {
+  motion,
+  useReducedMotion
+} from 'motion/react'
 
 import {
   ArrowUpRight,
@@ -7,81 +11,28 @@ import {
   X
 } from 'lucide-react'
 
-import Logo from './Logo'
+import Logo from './logo.jsx'
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
+  { name: 'Work', href: '#work' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Work', href: '#work' },
 ]
 
 function Navbar() {
 
   const [isOpen, setIsOpen] = useState(false)
 
-  const [activeSection, setActiveSection] =
-    useState('home')
-
-  const [isScrolled, setIsScrolled] =
-    useState(false)
-
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
 
-    function handleScroll() {
-
-      setIsScrolled(window.scrollY > 30)
-
-      const sections = [
-        'home',
-        'about',
-        'skills',
-        'work',
-        'contact'
-      ]
-
-      let current = 'home'
-
-      sections.forEach((id) => {
-
-        const section = document.getElementById(id)
-
-        if (section &&
-            section.getBoundingClientRect().top <= 150) {
-          current = id
-        }
-
-      })
-
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2 &&
-        document.getElementById('contact')
-      ) {
-        current = 'contact'
-      }
-
-      setActiveSection(current)
-    }
-
-    handleScroll()
-
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-
-  }, [])
-
-  useEffect(() => {
-
     function handleEscape(event) {
+
       if (event.key === 'Escape') {
         setIsOpen(false)
       }
+
     }
 
     window.addEventListener('keydown', handleEscape)
@@ -98,7 +49,7 @@ function Navbar() {
 
       initial={{
         opacity: 0,
-        y: reduceMotion ? 0 : -25
+        y: reduceMotion ? 0 : -20
       }}
 
       animate={{
@@ -107,123 +58,97 @@ function Navbar() {
       }}
 
       transition={{
-        duration: 0.7
+        duration: 0.6
       }}
 
-      className={`fixed top-0 left-0 w-full z-50
-        transition-colors duration-300
-        ${isScrolled
-          ? 'bg-background/75 backdrop-blur-xl'
-          : 'bg-transparent'
-        }`}
-
+      className="fixed top-0 left-0 w-full
+                 z-50 bg-background/95
+                 backdrop-blur-md
+                 border-b border-border"
     >
 
       <div className="max-w-[1440px] mx-auto
-                      px-5 sm:px-8 lg:px-16
-                      py-5 grid items-center
+                      px-5 sm:px-8 lg:px-14
+                      h-[76px]
+                      grid items-center
                       grid-cols-[1fr_auto]
                       lg:grid-cols-[1fr_auto_1fr]">
 
-        {/* Left - Logo */}
+        {/* Logo */}
 
-        <div className="justify-self-start">
+        <div
+          className="justify-self-start"
+          onClick={() => setIsOpen(false)}
+        >
           <Logo />
         </div>
 
-        {/* Centre - Desktop navigation */}
+        {/* Desktop navigation */}
 
         <nav
           aria-label="Main navigation"
           className="hidden lg:flex
-                     items-center gap-1
-                     glass rounded-full p-1.5"
+                     items-center gap-10"
         >
 
-          {navLinks.map((link) => {
+          {navLinks.map((link) => (
 
-            const isActive =
-              activeSection === link.href.slice(1)
+            <a
+              key={link.name}
+              href={link.href}
 
-            return (
+              className="group relative
+                         text-sm font-medium
+                         text-muted
+                         hover:text-heading
+                         transition-colors duration-300"
+            >
 
-              <a
-                key={link.name}
-                href={link.href}
+              {link.name}
 
-                aria-current={
-                  isActive ? 'location' : undefined
-                }
+              <span className="absolute -bottom-1
+                               left-0 h-[1.5px]
+                               w-full bg-primary
+                               origin-left scale-x-0
+                               group-hover:scale-x-100
+                               transition-transform
+                               duration-300"
+              />
 
-                className={`relative px-5 py-2.5
-                  rounded-full text-sm font-medium
-                  transition-colors duration-300
-                  ${isActive
-                    ? 'text-heading'
-                    : 'text-muted hover:text-heading'
-                  }`}
-              >
+            </a>
 
-                {isActive && (
-
-                  <motion.span
-                    layoutId="activeNav"
-
-                    className="absolute inset-0
-                               rounded-full
-                               bg-white/10
-                               border border-white/10"
-
-                    transition={
-                      reduceMotion
-                        ? { duration: 0 }
-                        : {
-                            type: 'spring',
-                            stiffness: 350,
-                            damping: 30
-                          }
-                    }
-                  />
-
-                )}
-
-                <span className="relative z-10">
-                  {link.name}
-                </span>
-
-              </a>
-
-            )
-          })}
+          ))}
 
         </nav>
 
-        {/* Right - Contact button */}
+        {/* Contact button */}
 
-        <div className="flex items-center gap-3
-                        justify-self-end">
+        <div className="flex items-center
+                        gap-4 justify-self-end">
 
           <a
             href="#contact"
 
             onClick={() => setIsOpen(false)}
 
-            className="group flex items-center gap-2
-                       px-4 sm:px-6 py-3
-                       bg-heading text-background
-                       rounded-full text-sm
-                       font-semibold
-                       transition-colors duration-300
-                       hover:bg-primary-hover"
+            className="group flex items-center
+                       gap-3 bg-heading
+                       text-white text-sm
+                       font-medium px-5 py-3
+                       rounded-[2px]
+                       hover:bg-primary-hover
+                       transition-colors duration-300"
           >
 
-            Let's Talk
+            Let's talk
 
             <ArrowUpRight
-              size={17}
-              className="transition-transform duration-300
-                         motion-safe:group-hover:translate-x-0.5
-                         motion-safe:group-hover:-translate-y-0.5"
+              size={16}
+
+              className="transition-transform
+                         duration-300
+                         group-hover:translate-x-0.5
+                         group-hover:-translate-y-0.5"
             />
 
           </a>
@@ -242,16 +167,14 @@ function Navbar() {
 
             aria-expanded={isOpen}
 
-            aria-controls="mobile-navigation"
-
-            className="lg:hidden glass
-                       w-11 h-11 rounded-full
-                       flex items-center justify-center"
+            className="lg:hidden flex
+                       items-center justify-center
+                       w-10 h-10"
           >
 
             {isOpen
-              ? <X size={21} />
-              : <Menu size={21} />
+              ? <X size={24} />
+              : <Menu size={24} />
             }
 
           </button>
@@ -266,27 +189,17 @@ function Navbar() {
 
         <motion.nav
 
-          id="mobile-navigation"
-
           aria-label="Mobile navigation"
 
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : -10
-          }}
+          initial={{ opacity: 0 }}
 
-          animate={{
-            opacity: 1,
-            y: 0
-          }}
+          animate={{ opacity: 1 }}
 
           transition={{ duration: 0.25 }}
 
-          className="lg:hidden mx-5 mb-5
-                     rounded-3xl p-3
-                     bg-surface/95 backdrop-blur-xl
-                     border border-glass-border"
-
+          className="lg:hidden
+                     border-t border-border
+                     bg-background px-5 py-4"
         >
 
           {navLinks.map((link) => (
@@ -298,13 +211,11 @@ function Navbar() {
 
               onClick={() => setIsOpen(false)}
 
-              className={`block px-5 py-4
-                rounded-2xl text-sm font-medium
-                transition-colors duration-300
-                ${activeSection === link.href.slice(1)
-                  ? 'bg-primary/15 text-primary-hover'
-                  : 'text-muted hover:bg-white/5'
-                }`}
+              className="block py-4
+                         border-b border-border
+                         text-heading
+                         hover:text-primary-hover
+                         transition-colors duration-300"
             >
 
               {link.name}

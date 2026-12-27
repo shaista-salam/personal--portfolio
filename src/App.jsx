@@ -1,46 +1,17 @@
-import Background from './components/background'
 import Navbar from './components/Navbar'
+
+import Hero from './sections/Hero'
 
 function App() {
   return (
-    <div className="relative isolate min-h-screen">
 
-      <Background />
+    <div className="relative isolate min-h-screen">
 
       <Navbar />
 
       <main>
 
-        {/* Home */}
-
-        <section
-          id="home"
-          className="min-h-screen flex flex-col
-                     items-center justify-center
-                     text-center px-6 pt-24"
-        >
-
-          <p className="font-code text-primary-hover
-                        text-xs tracking-[0.3em]
-                        uppercase mb-6">
-            Full-Stack Developer
-          </p>
-
-          <h1 className="font-heading font-bold
-                         text-5xl md:text-8xl
-                         tracking-tight">
-
-            Shaista Salam
-            <span className="text-primary">.</span>
-
-          </h1>
-
-          <p className="font-body text-muted
-                        text-lg mt-6">
-            Building my personal portfolio from scratch.
-          </p>
-
-        </section>
+        <Hero />
 
         {/* About */}
 
@@ -93,6 +64,7 @@ function App() {
       </main>
 
     </div>
+
   )
 }
 
