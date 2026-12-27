@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar'
-
+import About from './sections/About'
 import Hero from './sections/Hero'
+import Skills from './sections/skills'
 
 function App() {
   return (
@@ -13,29 +14,9 @@ function App() {
 
         <Hero />
 
-        {/* About */}
+        <About />
 
-        <section
-          id="about"
-          className="min-h-screen flex
-                     items-center justify-center"
-        >
-          <h2 className="text-5xl font-bold">
-            About Me
-          </h2>
-        </section>
-
-        {/* Skills */}
-
-        <section
-          id="skills"
-          className="min-h-screen flex
-                     items-center justify-center"
-        >
-          <h2 className="text-5xl font-bold">
-            My Skills
-          </h2>
-        </section>
+        <Skills />
 
         {/* Work */}
 
