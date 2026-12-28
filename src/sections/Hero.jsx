@@ -5,8 +5,11 @@ import {
 
 import {
   ArrowDown,
-  ArrowUpRight
+  ArrowUpRight,
+  Download
 } from 'lucide-react'
+
+const resumeUrl = '/documents/Shaista-Salam-Resume.pdf'
 
 function Hero() {
 
@@ -143,100 +146,157 @@ function Hero() {
                          text-muted"
             >
 
-              I'm a B.Tech CSE student and aspiring
-              full-stack developer working with React
-              and Node.js. I enjoy turning complex
-              problems into clear interfaces, reliable
-              APIs, and useful connected experiences.
+              I'm a Computer Science and Engineering student based in Kochi, India, focused on full-stack development. 
+              I build web applications using React and Node.js and enjoy solving everyday problems through software.
 
             </motion.p>
 
             {/* Action buttons */}
 
-            <motion.div
+            {/* Action buttons */}
 
-              initial={{
-                opacity: 0,
-                y: reduceMotion ? 0 : 20
-              }}
+<motion.div
 
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
+  initial={{
+    opacity: 0,
+    y: reduceMotion ? 0 : 20
+  }}
 
-              transition={{
-                duration: 0.65,
-                delay: 0.65
-              }}
+  animate={{
+    opacity: 1,
+    y: 0
+  }}
 
-              className="flex flex-wrap
-                         items-center gap-4
-                         mt-8 lg:mt-9"
-            >
+  transition={{
+    duration: 0.65,
+    delay: 0.65
+  }}
 
-              {/* View work */}
+  className="flex flex-wrap items-center
+             gap-4 sm:gap-5
+             mt-8 lg:mt-9"
 
-              <a
-                href="#work"
+>
 
-                className="group flex
-                           items-center gap-3
-                           bg-heading text-white
-                           px-7 py-3.5
-                           rounded-full
-                           font-medium text-sm
-                           sm:text-base
-                           hover:bg-primary-hover
-                           transition-all duration-300
-                           motion-safe:hover:-translate-y-1"
-              >
+  {/* View Work */}
 
-                View work
+  <a
 
-                <ArrowDown
-                  size={17}
+    href="#work"
 
-                  className="transition-transform
-                             duration-300
-                             group-hover:translate-y-1"
-                />
+    className="group flex items-center gap-3
+               bg-heading text-white
+               px-7 py-3.5 rounded-full
+               font-medium text-sm sm:text-base
+               hover:bg-primary-hover
+               transition-all duration-300
+               motion-safe:hover:-translate-y-1"
 
-              </a>
+  >
 
-              {/* Get in touch */}
+    View work
 
-              <a
-                href="#contact"
+    <ArrowDown
 
-                className="group flex
-                           items-center gap-3
-                           border border-heading
-                           text-heading
-                           px-7 py-3.5
-                           rounded-full
-                           font-medium text-sm
-                           sm:text-base
-                           hover:bg-heading
-                           hover:text-white
-                           transition-all duration-300
-                           motion-safe:hover:-translate-y-1"
-              >
+      size={17}
 
-                Get in touch
+      className="transition-transform duration-300
+                 motion-safe:group-hover:translate-y-1"
 
-                <ArrowUpRight
-                  size={17}
+    />
 
-                  className="transition-transform
-                             duration-300
-                             group-hover:translate-x-0.5
-                             group-hover:-translate-y-0.5"
-                />
+  </a>
 
-              </a>
+  {/* Get in touch */}
 
-            </motion.div>
+  <a
+
+    href="#contact"
+
+    className="group flex items-center gap-3
+               border border-heading
+               text-heading px-7 py-3.5
+               rounded-full font-medium
+               text-sm sm:text-base
+               hover:bg-heading hover:text-white
+               transition-all duration-300
+               motion-safe:hover:-translate-y-1"
+
+  >
+
+    Get in touch
+
+    <ArrowUpRight
+
+      size={17}
+
+      className="transition-transform duration-300
+                 motion-safe:group-hover:translate-x-1
+                 motion-safe:group-hover:-translate-y-1"
+
+    />
+
+  </a>
+
+  {/* Download CV */}
+
+  {resumeUrl && (
+
+    <a
+
+      href={resumeUrl}
+
+      download="Shaista-Salam-Resume.pdf"
+
+      className="group relative inline-flex
+                 items-center gap-2
+                 py-2 sm:ml-2
+                 text-sm font-medium
+                 text-heading
+                 hover:text-primary-hover
+                 transition-colors duration-300"
+
+    >
+
+      Download CV
+
+      <Download
+
+        size={17}
+
+        strokeWidth={1.7}
+
+        className="transition-transform duration-300
+                   motion-safe:group-hover:translate-y-1"
+
+      />
+
+      {/* Animated underline */}
+
+      <span
+
+        className="absolute bottom-0 left-0
+                   w-full h-px bg-heading
+                   group-hover:bg-primary
+                   transition-colors duration-300"
+
+      />
+
+      <span
+
+        className="absolute bottom-0 left-0
+                   w-full h-[2px] bg-primary
+                   origin-left scale-x-0
+                   group-hover:scale-x-100
+                   transition-transform duration-300"
+
+      />
+
+    </a>
+
+  )}
+
+</motion.div>
 
           </div>
 

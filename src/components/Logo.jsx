@@ -1,4 +1,4 @@
-function Logo() {
+function Logo({ compact = false }) {
 
   return (
 
@@ -10,11 +10,17 @@ function Logo() {
 
       {/* Monogram */}
 
-      <div className="relative w-10 h-10
-                      bg-heading flex
-                      items-center justify-center
-                      transition-colors duration-300
-                      group-hover:bg-primary">
+      <div
+        className={`relative bg-heading flex
+          items-center justify-center
+          transition-all duration-500
+          group-hover:bg-primary
+
+          ${compact
+            ? 'w-9 h-9 rounded-full'
+            : 'w-10 h-10 rounded-none'
+          }`}
+      >
 
         <span className="font-heading font-bold
                          text-white text-base
@@ -24,20 +30,34 @@ function Logo() {
 
         </span>
 
-        <span className="absolute bottom-1 right-1
-                         w-1.5 h-1.5 bg-primary
-                         group-hover:bg-heading
-                         transition-colors duration-300"
+        <span
+          className={`absolute w-1.5 h-1.5
+            bg-primary group-hover:bg-heading
+            transition-all duration-500
+
+            ${compact
+              ? 'bottom-1 right-1 rounded-full'
+              : 'bottom-1 right-1 rounded-none'
+            }`}
         />
 
       </div>
 
-      {/* Branding */}
+      {/* Portfolio text */}
 
-      <span className="hidden sm:block
-                       font-code text-[11px]
-                       tracking-[0.18em]
-                       uppercase text-muted">
+      <span
+        className={`hidden sm:block
+          font-code text-[11px]
+          tracking-[0.18em] uppercase
+          text-muted overflow-hidden
+          whitespace-nowrap
+          transition-all duration-500
+
+          ${compact
+            ? 'max-w-0 opacity-0'
+            : 'max-w-[120px] opacity-100'
+          }`}
+      >
 
         Portfolio
 
