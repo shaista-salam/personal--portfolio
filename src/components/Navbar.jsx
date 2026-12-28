@@ -17,6 +17,7 @@ const navLinks = [
   { name: 'Work', href: '#work' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
+  { name: 'Services', href: '#services' },
 ]
 
 function Navbar() {

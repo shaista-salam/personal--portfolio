@@ -2,6 +2,8 @@ import Navbar from './components/Navbar'
 import About from './sections/About'
 import Hero from './sections/Hero'
 import Skills from './sections/skills'
+import Projects from './sections/Projects'
+import Services from './sections/Services'
 
 function App() {
   return (
@@ -18,17 +20,9 @@ function App() {
 
         <Skills />
 
-        {/* Work */}
+        <Projects />
 
-        <section
-          id="work"
-          className="min-h-screen flex
-                     items-center justify-center"
-        >
-          <h2 className="text-5xl font-bold">
-            Selected Work
-          </h2>
-        </section>
+        <Services />
 
         {/* Contact */}
 
