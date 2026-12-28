@@ -1,14 +1,17 @@
 import Navbar from './components/Navbar'
-import About from './sections/About'
+
 import Hero from './sections/Hero'
-import Skills from './sections/skills'
+import About from './sections/About'
+import Skills from './sections/Skills'
 import Projects from './sections/Projects'
 import Services from './sections/Services'
+import Contact from './sections/Contact'
 
 function App() {
+
   return (
 
-    <div className="relative isolate min-h-screen">
+    <div className="min-h-screen bg-background">
 
       <Navbar />
 
@@ -24,17 +27,7 @@ function App() {
 
         <Services />
 
-        {/* Contact */}
-
-        <section
-          id="contact"
-          className="min-h-screen flex
-                     items-center justify-center"
-        >
-          <h2 className="text-5xl font-bold">
-            Let's Talk
-          </h2>
-        </section>
+        <Contact />
 
       </main>
 
