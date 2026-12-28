@@ -132,29 +132,8 @@ useEffect(() => {
 
           {/* LEFT SIDE */}
 
-          <motion.div
-
-            initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 30
-            }}
-
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
-
-            viewport={{
-              once: true,
-              amount: 0.2
-            }}
-
-            transition={{
-              duration: 0.7
-            }}
-
-          >
-
+          <div>
+          
             <SectionLabel
               number="05"
               title="Contact"
@@ -162,20 +141,45 @@ useEffect(() => {
 
             {/* Heading */}
 
-            <h2 className="font-heading font-bold
-                           text-5xl sm:text-6xl
-                           lg:text-7xl xl:text-8xl
-                           tracking-[-0.075em]
-                           leading-[0.95]
-                           mt-7">
+            <motion.h2
 
-              Let's work
+  initial={
+    reduceMotion
+      ? false
+      : { opacity: 0, y: 25 }
+  }
 
-              <br />
+  whileInView={{
+    opacity: 1,
+    y: 0
+  }}
 
-              together<span className="text-primary">.</span>
+  viewport={{
+    once: true,
+    amount: 0.2
+  }}
 
-            </h2>
+  transition={{
+    duration: reduceMotion ? 0 : 0.7,
+    ease: [0.22, 1, 0.36, 1]
+  }}
+
+  className="font-heading font-bold
+             text-5xl sm:text-6xl
+             lg:text-7xl xl:text-8xl
+             tracking-[-0.075em]
+             leading-[0.95]
+             mt-7"
+
+>
+
+  Let's work
+
+  <br />
+
+  together<span className="text-primary">.</span>
+
+</motion.h2>
 
             {/* Introduction */}
 
@@ -229,77 +233,72 @@ useEffect(() => {
 
             {/* Social links */}
 
-            <div className="flex items-center gap-4 mt-9">
+<div className="flex items-center gap-4 mt-9">
 
-              <a
+  {/* GitHub */}
 
-                href={contactDetails.github}
+  <a
+    href={contactDetails.github}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="GitHub profile"
+    className="contact-social"
+  >
 
-                target="_blank"
+    <FaGithub
+      size={20}
+      aria-hidden="true"
+    />
 
-                rel="noopener noreferrer"
+  </a>
 
-                aria-label="GitHub profile"
+  {/* LinkedIn */}
 
-                className="contact-social"
+  <a
+    href={contactDetails.linkedin}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn profile"
+    className="contact-social"
+  >
 
-              >
+    <FaLinkedinIn
+      size={18}
+      aria-hidden="true"
+    />
 
-                <FaGithub size={20} />
+  </a>
 
-              </a>
-
-              {contactDetails.linkedin && (
-
-                <a
-
-                  href={contactDetails.linkedin}
-
-                  target="_blank"
-
-                  rel="noopener noreferrer"
-
-                  aria-label="LinkedIn profile"
-
-                  className="contact-social"
-
-                >
-
-                  <FaLinkedinIn size={18} />
-
-                </a>
-
-              )}
-
-            </div>
-
-          </motion.div>
+</div>
+</div>
 
           {/* RIGHT SIDE - CONTACT FORM */}
 
           <motion.div
 
-            initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 30
-            }}
+  initial={
+    reduceMotion
+      ? false
+      : { opacity: 0, y: 25 }
+  }
 
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
+  whileInView={{
+    opacity: 1,
+    y: 0
+  }}
 
-            viewport={{
-              once: true,
-              amount: 0.2
-            }}
+  viewport={{
+    once: true,
+    amount: 0.15
+  }}
 
-            transition={{
-              duration: 0.7,
-              delay: 0.15
-            }}
+  transition={{
+    duration: reduceMotion ? 0 : 0.7,
+    delay: reduceMotion ? 0 : 0.12,
+    ease: [0.22, 1, 0.36, 1]
+  }}
 
-          >
+>
 
             <form
 
@@ -456,7 +455,6 @@ useEffect(() => {
 
               {/* Submit button */}
 
-              {/* Submit button */}
 
 <button
 
@@ -476,6 +474,7 @@ useEffect(() => {
     text-white min-w-[195px]
     transition-all duration-300
     motion-safe:enabled:hover:-translate-y-1
+    motion-safe:enabled:active:scale-[0.97]
     disabled:cursor-not-allowed
 
     ${status === 'success'
@@ -524,14 +523,17 @@ useEffect(() => {
 
       <ArrowUpRight
 
-        size={18}
+  size={18}
 
-        className="transition-transform
-                   duration-300
-                   group-hover:translate-x-1
-                   group-hover:-translate-y-1"
+  aria-hidden="true"
 
-      />
+  className="transition-transform duration-300
+             motion-safe:group-hover:translate-x-1
+             motion-safe:group-hover:-translate-y-1
+             motion-safe:group-focus-visible:translate-x-1
+             motion-safe:group-focus-visible:-translate-y-1"
+
+/>
 
     </>
 
@@ -543,18 +545,39 @@ useEffect(() => {
 
 <div
   aria-live="polite"
+  aria-atomic="true"
   className="-mt-4 min-h-6"
 >
+
+  {status === 'sending' && (
+
+    <span className="sr-only">
+      Sending your message.
+    </span>
+
+  )}
 
   {status === 'success' && (
 
     <motion.p
 
-      initial={{ opacity: 0 }}
+      key="success"
 
-      animate={{ opacity: 1 }}
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, y: 8 }
+      }
 
-      transition={{ duration: 0.3 }}
+      animate={{
+        opacity: 1,
+        y: 0
+      }}
+
+      transition={{
+        duration: reduceMotion ? 0 : 0.4,
+        ease: 'easeOut'
+      }}
 
       className="text-sm text-green-800"
 
@@ -571,11 +594,23 @@ useEffect(() => {
 
     <motion.p
 
-      initial={{ opacity: 0 }}
+      key="error"
 
-      animate={{ opacity: 1 }}
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, y: 8 }
+      }
 
-      transition={{ duration: 0.3 }}
+      animate={{
+        opacity: 1,
+        y: 0
+      }}
+
+      transition={{
+        duration: reduceMotion ? 0 : 0.4,
+        ease: 'easeOut'
+      }}
 
       className="text-sm text-red-700"
 

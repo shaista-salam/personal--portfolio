@@ -4,7 +4,7 @@ import {
 } from 'motion/react'
 
 import { ArrowUpRight } from 'lucide-react'
-
+import SectionHeading from '../components/SectionHeading'
 import SectionLabel from '../components/SectionLabel'
 
 const personalDetails = [
@@ -16,7 +16,7 @@ const personalDetails = [
 
   {
     label: 'Education',
-    value: 'B.Tech in Computer Science & Engineering'
+    value: 'B.Tech in CSE'
   },
 
   {
@@ -40,6 +40,30 @@ function About() {
 
   const reduceMotion = useReducedMotion()
 
+  const reveal = (delay = 0) => ({
+
+  initial: reduceMotion
+    ? false
+    : { opacity: 0, y: 18 },
+
+  whileInView: {
+    opacity: 1,
+    y: 0
+  },
+
+  viewport: {
+    once: true,
+    amount: 0.15
+  },
+
+  transition: {
+    duration: reduceMotion ? 0 : 0.65,
+    delay: reduceMotion ? 0 : delay,
+    ease: [0.22, 1, 0.36, 1]
+  }
+
+})
+
   return (
 
     <section
@@ -49,223 +73,240 @@ function About() {
 
       <div className="max-w-[1440px] mx-auto
                       px-5 sm:px-8 lg:px-14
-                      py-20 lg:py-32">
+                      py-14 lg:py-[72px]">
+
+        {/* Section label */}
+
+        <SectionLabel
+          number="01"
+          title="About"
+        />
+
+        {/* Main layout */}
 
         <div className="grid grid-cols-1
-                        lg:grid-cols-[0.8fr_1.2fr]
-                        gap-12 lg:gap-20">
+                        lg:grid-cols-[0.85fr_1.15fr]
+                        gap-12 lg:gap-24
+                        mt-5">
 
           {/* LEFT COLUMN */}
 
-          <motion.div
+          <div>
 
-            initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 35
-            }}
+            {/* Heading */}
 
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
+            <SectionHeading>
+              About me
+            </SectionHeading>
 
-            viewport={{
-              once: true,
-              amount: 0.2
-            }}
+            {/* Personal details */}
 
-            transition={{
-              duration: 0.7,
-              ease: 'easeOut'
-            }}
+<dl className="mt-9 border-t border-border">
 
-          >
+  {personalDetails.map((detail, index) => (
 
-            <SectionLabel
-              number="01"
-              title="About"
-            />
+    <motion.div
 
-            <h2 className="font-heading font-bold
-                           text-6xl sm:text-7xl
-                           lg:text-8xl
-                           tracking-[-0.075em]
-                           leading-[0.95]
-                           mt-8">
+      key={detail.label}
 
-              About me<span className="text-primary">.</span>
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, y: 12 }
+      }
 
-            </h2>
+      whileInView={{
+        opacity: 1,
+        y: 0
+      }}
+
+      viewport={{
+        once: true,
+        amount: 0.2
+      }}
+
+      transition={{
+        duration: reduceMotion ? 0 : 0.5,
+        delay: reduceMotion ? 0 : index * 0.07,
+        ease: [0.22, 1, 0.36, 1]
+      }}
+
+      className="group grid
+                 grid-cols-[0.85fr_1.15fr]
+                 items-center
+                 gap-3 py-4
+                 border-b border-border"
+
+    >
+
+      <dt className="font-code
+                     text-[10px] sm:text-[11px]
+                     uppercase tracking-[0.1em]
+                     text-muted">
+
+        {detail.label}
+
+      </dt>
+
+      <dd className="text-heading
+                     text-sm
+                     font-medium
+                     tracking-[-0.02em]
+                     transition-colors duration-300
+                     group-hover:text-primary-hover">
+
+        {detail.value}
+
+      </dd>
+
+    </motion.div>
+
+  ))}
+
+</dl>
 
             {/* GitHub link */}
 
-            <a
-              href="https://github.com/shaista-salam"
-              target="_blank"
-              rel="noopener noreferrer"
+<a
 
-              className="group inline-flex
-                         items-center gap-2
-                         mt-10 pb-1
-                         border-b border-heading
-                         text-sm font-medium
-                         hover:text-primary-hover
-                         hover:border-primary
-                         transition-colors duration-300"
-            >
+  href="https://github.com/shaista-salam"
 
-              Explore my GitHub
+  target="_blank"
 
-              <ArrowUpRight
-                size={17}
-                className="transition-transform
-                           duration-300
-                           group-hover:translate-x-1
-                           group-hover:-translate-y-1"
-              />
+  rel="noopener noreferrer"
 
-            </a>
+  className="group relative inline-flex
+             items-center gap-2
+             mt-7 pb-1
+             text-sm font-medium
+             text-heading
+             hover:text-primary-hover
+             focus-visible:text-primary-hover
+             transition-colors duration-300"
 
-          </motion.div>
+>
+
+  Explore my GitHub
+
+  <ArrowUpRight
+
+    size={17}
+
+    aria-hidden="true"
+
+    className="transition-transform duration-300
+               motion-safe:group-hover:translate-x-1
+               motion-safe:group-hover:-translate-y-1
+               motion-safe:group-focus-visible:translate-x-1
+               motion-safe:group-focus-visible:-translate-y-1"
+
+  />
+
+  {/* Default underline */}
+
+  <span
+    aria-hidden="true"
+    className="absolute bottom-0 left-0
+               w-full h-px bg-heading"
+  />
+
+  {/* Animated underline */}
+
+  <span
+    aria-hidden="true"
+    className="absolute bottom-0 left-0
+               w-full h-[2px] bg-primary
+               origin-left scale-x-0
+               group-hover:scale-x-100
+               group-focus-visible:scale-x-100
+               motion-safe:transition-transform
+               duration-300 ease-out"
+  />
+
+</a>
+
+          </div>
 
           {/* RIGHT COLUMN */}
 
-          <motion.div
+<div className="flex flex-col justify-center">
 
-            initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 35
-            }}
+  {/* Main introduction */}
 
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
+  <motion.p
 
-            viewport={{
-              once: true,
-              amount: 0.15
-            }}
+    {...reveal(0)}
 
-            transition={{
-              duration: 0.8,
-              delay: 0.15,
-              ease: 'easeOut'
-            }}
+    className="font-heading
+               text-2xl sm:text-3xl
+               lg:text-[32px]
+               font-medium
+               leading-[1.25]
+               tracking-[-0.045em]
+               text-heading"
 
-          >
+  >
 
-            {/* Introduction */}
+    I enjoy understanding how things work
+    and turning ideas into software that
+    people can actually use.
 
-            <p className="text-2xl sm:text-3xl
-                          lg:text-[34px]
-                          font-medium
-                          leading-[1.3]
-                          tracking-[-0.045em]
-                          text-heading">
+  </motion.p>
 
-              I'm Shaista Salam, a Computer Science
-              and Engineering student at Jain University,
-              Kochi, graduating in 2028.
+  {/* Biography */}
 
-            </p>
+  <div className="mt-7 space-y-5
+                  text-base lg:text-[17px]
+                  text-muted
+                  tracking-[-0.015em]
+                  leading-relaxed">
 
-            {/* Description */}
+    <motion.p {...reveal(0.08)}>
 
-            <div className="mt-8 space-y-6
-                            text-base lg:text-lg
-                            text-muted
-                            tracking-[-0.02em]
-                            leading-relaxed">
+      My primary focus is full-stack web
+      development. I enjoy working across
+      the entire application, from designing
+      responsive interfaces to developing
+      backend systems and managing databases.
 
-              <p>
+    </motion.p>
 
-                My primary focus is full-stack web
-                development. I enjoy building applications
-                from the ground up, from designing
-                intuitive interfaces to developing
-                backend systems and managing databases.
+    <motion.p {...reveal(0.16)}>
 
-              </p>
+      I'm currently working on{' '}
 
-              <p>
+      <span className="text-heading font-medium">
+        Student Marketplace
+      </span>, a platform for college students
+      to buy and sell items, and{' '}
 
-                Through projects like
+      <span className="text-heading font-medium">
+        HydroCare
+      </span>, an IoT-based water management project.
 
-                <span className="text-heading font-medium">
-                  {' '}Roomly{' '}
-                </span>
+    </motion.p>
 
-                and my ongoing work on
+    <motion.p {...reveal(0.24)}>
 
-                <span className="text-heading font-medium">
-                  {' '}HydroCare
-                </span>,
+      Alongside development, I'm strengthening
+      my problem-solving skills through data
+      structures and algorithms while exploring
+      artificial intelligence and machine learning.
 
-                I'm exploring how software and connected
-                devices can address everyday problems.
+    </motion.p>
 
-              </p>
+    <motion.p {...reveal(0.32)}>
 
-              <p>
+      My long-term goal is to grow as a software
+      engineer, build products that solve practical
+      problems and eventually establish my own
+      technology business.
 
-                Beyond development, I'm strengthening my
-                problem-solving skills through data structures
-                and algorithms, exploring artificial
-                intelligence and discovering what it takes
-                to build a technology business.
+    </motion.p>
 
-              </p>
+  </div>
 
-            </div>
-
-            {/* Personal information */}
-
-            <div className="mt-12 border-t border-border">
-
-              {personalDetails.map((detail) => (
-
-                <div
-
-                  key={detail.label}
-
-                  className="group grid
-                             grid-cols-1 sm:grid-cols-[1fr_2fr]
-                             gap-2 sm:gap-8
-                             py-5 border-b border-border"
-
-                >
-
-                  <span className="font-code
-                                   text-[11px]
-                                   uppercase
-                                   tracking-[0.12em]
-                                   text-muted
-                                   self-center">
-
-                    {detail.label}
-
-                  </span>
-
-                  <span className="text-heading
-                                   text-sm sm:text-base
-                                   font-medium
-                                   tracking-[-0.02em]
-                                   transition-transform
-                                   duration-300
-                                   motion-safe:group-hover:translate-x-1">
-
-                    {detail.value}
-
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </motion.div>
+</div>
 
         </div>
 

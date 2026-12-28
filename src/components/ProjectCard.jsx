@@ -15,26 +15,27 @@ function ProjectCard({ project, index }) {
 
     <motion.article
 
-      initial={{
-        opacity: 0,
-        y: reduceMotion ? 0 : 35
-      }}
+      initial={
+  reduceMotion
+    ? false
+    : { opacity: 0, y: 30 }
+}
 
-      whileInView={{
-        opacity: 1,
-        y: 0
-      }}
+whileInView={{
+  opacity: 1,
+  y: 0
+}}
 
-      viewport={{
-        once: true,
-        amount: 0.15
-      }}
+viewport={{
+  once: true,
+  amount: 0.15
+}}
 
-      transition={{
-        duration: 0.65,
-        delay: reduceMotion ? 0 : index * 0.12,
-        ease: 'easeOut'
-      }}
+transition={{
+  duration: reduceMotion ? 0 : 0.7,
+  delay: reduceMotion ? 0 : index * 0.12,
+  ease: [0.22, 1, 0.36, 1]
+}}
 
       className="group flex flex-col"
 
@@ -100,15 +101,17 @@ function ProjectCard({ project, index }) {
               aria-hidden="true"
 
               className="absolute font-heading
-                         font-bold text-[28vw]
-                         md:text-[15vw]
-                         leading-none
-                         tracking-[-0.1em]
-                         opacity-[0.07]
-                         select-none
-                         transition-transform
-                         duration-700
-                         motion-safe:group-hover:scale-110"
+                          font-bold text-[28vw]
+                          md:text-[15vw]
+                          leading-none
+                          tracking-[-0.1em]
+                          opacity-[0.07]
+                          select-none
+                          pointer-events-none
+                          transition-all
+                          duration-700 ease-out
+                          group-hover:opacity-[0.11]
+                          motion-safe:group-hover:scale-105"
 
             >
 
@@ -130,13 +133,14 @@ function ProjectCard({ project, index }) {
             {/* Project title */}
 
             <span className="relative font-heading
-                             font-bold text-3xl
-                             sm:text-4xl lg:text-5xl
-                             tracking-[-0.065em]
-                             text-center px-4
-                             transition-transform
-                             duration-500
-                             motion-safe:group-hover:-translate-y-1">
+           font-bold text-3xl
+           sm:text-4xl lg:text-5xl
+           tracking-[-0.065em]
+           text-center px-4
+           transition-transform
+           duration-500 ease-out
+           motion-safe:group-hover:-translate-y-1
+           motion-safe:group-hover:scale-[1.02]">
 
               {project.title}
 
@@ -239,15 +243,15 @@ function ProjectCard({ project, index }) {
                 Visit Website
 
                 <ArrowUpRight
-
                   size={18}
-
+                  aria-hidden="true"
                   className="transition-transform
-                             duration-300
-                             group-hover/link:translate-x-1
-                             group-hover/link:-translate-y-1"
-
-                />
+                            duration-300 ease-out
+                            motion-safe:group-hover/link:translate-x-1
+                            motion-safe:group-hover/link:-translate-y-1
+                            motion-safe:group-focus-visible/link:translate-x-1
+                            motion-safe:group-focus-visible/link:-translate-y-1"
+/>
 
               </a>
 

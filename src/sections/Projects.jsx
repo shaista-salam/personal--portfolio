@@ -4,7 +4,7 @@ import {
 } from 'motion/react'
 
 import SectionLabel from '../components/SectionLabel'
-
+import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
 
 import projects from '../data/projects'

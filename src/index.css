@@ -75,12 +75,13 @@
 
   }
 }
-
 /* ==============================
    CONTACT SECTION
 ================================ */
 
 @layer components {
+
+  /* Field labels */
 
   .contact-label {
     display: block;
@@ -90,52 +91,143 @@
     text-transform: uppercase;
     color: var(--color-muted);
     margin-bottom: 10px;
+    transition: color 0.3s ease;
   }
 
+  /* Active field label */
+
+  #contact form > div:focus-within > .contact-label {
+    color: var(--color-primary-hover);
+  }
+
+  /* Input fields */
+
   .contact-input {
+    display: block;
     width: 100%;
-    background: transparent;
+    background-color: transparent;
     border: none;
     border-bottom: 1px solid var(--color-border);
+
     padding: 12px 0;
+
     font-family: var(--font-body);
     font-size: 16px;
     color: var(--color-heading);
-    transition: border-color 0.3s ease;
+
+    background-image: linear-gradient(
+      var(--color-primary),
+      var(--color-primary)
+    );
+
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 0% 1px;
+
+    transition:
+      background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease;
   }
+
+  /* Input hover */
+
+  .contact-input:hover {
+    border-bottom-color: var(--color-muted);
+  }
+
+  /* Input focus */
 
   .contact-input:focus {
-    border-bottom: 2px solid var(--color-primary);
-    padding-bottom: 11px;
-    outline: none;
+    background-size: 100% 1px;
+    border-bottom-color: var(--color-primary);
   }
 
-  .contact-input::placeholder {
-    color: #77746e;
+  /* Keyboard accessibility */
+
+  .contact-input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
   }
+
+  /* Placeholder text */
+
+  .contact-input::placeholder {
+    color: #68655f;
+    transition: color 0.3s ease;
+  }
+
+  .contact-input:focus::placeholder {
+    color: var(--color-muted);
+  }
+
+  /* Dropdown options */
 
   .contact-input option {
     background-color: var(--color-background);
     color: var(--color-heading);
   }
 
+  /* Message textarea */
+
+  textarea.contact-input {
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  /* ==============================
+     SOCIAL MEDIA ICONS
+  ============================== */
+
   .contact-social {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     width: 46px;
     height: 46px;
+
     border-radius: 50%;
     border: 1px solid var(--color-border);
+
     color: var(--color-heading);
-    transition: all 0.3s ease;
+    background-color: transparent;
+
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
   }
 
-  .contact-social:hover {
+  /* Social icon interaction */
+
+  .contact-social:hover,
+  .contact-social:focus-visible {
     background-color: var(--color-heading);
     border-color: var(--color-heading);
     color: white;
-    transform: translateY(-3px);
+  }
+
+  /* Social icon animation */
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .contact-social:hover {
+      transform: translateY(-3px);
+    }
+
+    .contact-social:active {
+      transform: scale(0.95);
+    }
+
+    .contact-social svg {
+      transition: transform 0.3s ease;
+    }
+
+    .contact-social:hover svg {
+      transform: scale(1.08);
+    }
+
   }
 
 }

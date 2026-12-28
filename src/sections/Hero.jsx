@@ -153,8 +153,6 @@ function Hero() {
 
             {/* Action buttons */}
 
-            {/* Action buttons */}
-
 <motion.div
 
   initial={{
@@ -190,7 +188,8 @@ function Hero() {
                font-medium text-sm sm:text-base
                hover:bg-primary-hover
                transition-all duration-300
-               motion-safe:hover:-translate-y-1"
+               motion-safe:hover:-translate-y-1
+               motion-safe:active:scale-[0.97]"
 
   >
 
@@ -201,7 +200,8 @@ function Hero() {
       size={17}
 
       className="transition-transform duration-300
-                 motion-safe:group-hover:translate-y-1"
+                 motion-safe:hover:-translate-y-1
+                 motion-safe:active:scale-[0.97]"
 
     />
 
@@ -364,7 +364,7 @@ function Hero() {
                          object-cover object-center
                          transition-transform
                          duration-700 ease-out
-                         motion-safe:group-hover:scale-[1.04]"
+                         motion-safe:group-hover:scale-[1.03]"
             />
 
           </div>

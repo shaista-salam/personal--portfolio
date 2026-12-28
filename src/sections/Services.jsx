@@ -6,7 +6,7 @@ import {
 import { ArrowUpRight } from 'lucide-react'
 
 import SectionLabel from '../components/SectionLabel'
-
+import SectionHeading from '../components/SectionHeading'
 import services from '../data/services'
 
 function Services() {
@@ -26,23 +26,7 @@ function Services() {
 
         {/* Section heading */}
 
-        <motion.div
-
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 25
-          }}
-
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
-
-          viewport={{ once: true }}
-
-          transition={{ duration: 0.6 }}
-
-        >
+        <div>
 
           <SectionLabel
             number="04"
@@ -53,16 +37,9 @@ function Services() {
                           items-end justify-between
                           gap-5 mt-5">
 
-            <h2 className="font-heading font-bold
-                           text-4xl sm:text-5xl
-                           lg:text-6xl
-                           tracking-[-0.065em]
-                           leading-[1]">
-
-              What I Do
-              <span className="text-primary">.</span>
-
-            </h2>
+            <SectionHeading>
+                What I Do
+            </SectionHeading>
 
             <a
               href="#contact"
@@ -80,17 +57,19 @@ function Services() {
 
               <ArrowUpRight
                 size={16}
-                className="transition-transform
-                           duration-300
-                           group-hover:translate-x-1
-                           group-hover:-translate-y-1"
+                aria-hidden="true"
+                className="transition-transform duration-300
+                            motion-safe:group-hover:translate-x-1
+                            motion-safe:group-hover:-translate-y-1
+                            motion-safe:group-focus-visible:translate-x-1
+                            motion-safe:group-focus-visible:-translate-y-1"
               />
 
             </a>
 
           </div>
 
-        </motion.div>
+        </div>
 
         {/* Services grid */}
 
@@ -109,25 +88,27 @@ function Services() {
 
                 key={service.id}
 
-                initial={{
-                  opacity: 0,
-                  y: reduceMotion ? 0 : 25
-                }}
+                initial={
+  reduceMotion
+    ? false
+    : { opacity: 0, y: 25 }
+}
 
-                whileInView={{
-                  opacity: 1,
-                  y: 0
-                }}
+whileInView={{
+  opacity: 1,
+  y: 0
+}}
 
-                viewport={{
-                  once: true,
-                  amount: 0.15
-                }}
+viewport={{
+  once: true,
+  amount: 0.15
+}}
 
-                transition={{
-                  duration: 0.5,
-                  delay: reduceMotion ? 0 : index * 0.08
-                }}
+transition={{
+  duration: reduceMotion ? 0 : 0.65,
+  delay: reduceMotion ? 0 : index * 0.1,
+  ease: [0.22, 1, 0.36, 1]
+}}
 
                 className="group relative
                            border-r border-b border-border
@@ -155,26 +136,31 @@ function Services() {
 
                   />
 
-                  <span className="font-code text-xs
-                                   text-muted">
-
-                    / {service.id}
-
-                  </span>
+                  <span
+                    className="font-code text-xs
+                               text-muted
+                               group-hover:text-primary-hover
+                               transition-colors duration-300"
+            >
+                            / {service.id}
+                </span>
 
                 </div>
 
                 {/* Service title */}
 
-                <h3 className="font-heading
-                               text-xl sm:text-2xl
-                               font-semibold
-                               tracking-[-0.045em]
-                               mt-7">
-
-                  {service.title}
-
-                </h3>
+                <h3
+  className="font-heading
+             text-xl sm:text-2xl
+             font-semibold
+             tracking-[-0.045em]
+             mt-7
+             text-heading
+             group-hover:text-primary-hover
+             transition-colors duration-300"
+>
+  {service.title}
+</h3>
 
                 {/* Description */}
 

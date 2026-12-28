@@ -7,8 +7,8 @@ import {
 } from 'motion/react'
 
 import { Plus } from 'lucide-react'
-
 import SectionLabel from '../components/SectionLabel'
+import SectionHeading from '../components/SectionHeading'
 import skills from '../data/skills'
 
 function Skills() {
@@ -38,51 +38,25 @@ function Skills() {
 
         {/* Section heading */}
 
-        <motion.div
+<div>
 
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 25
-          }}
+  <SectionLabel
+    number="02"
+    title="Skills"
+  />
 
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
+  <SectionHeading className="mt-5">
+    Skills & Expertise
+  </SectionHeading>
 
-          viewport={{ once: true }}
-
-          transition={{
-            duration: 0.6
-          }}
-
-        >
-
-          <SectionLabel
-            number="02"
-            title="Skills"
-          />
-
-          <h2 className="font-heading font-bold
-                         text-4xl sm:text-5xl
-                         lg:text-6xl
-                         tracking-[-0.065em]
-                         leading-[1]
-                         mt-5">
-
-            Skills & Expertise
-            <span className="text-primary">.</span>
-
-          </h2>
-
-        </motion.div>
+</div>
 
         {/* Skills list */}
 
         <div className="mt-8 lg:mt-10
                         border-t border-border">
 
-          {skills.map((skill) => {
+          {skills.map((skill, index) => {
 
             const isOpen = activeSkill === skill.id
 
@@ -90,30 +64,33 @@ function Skills() {
 
               <motion.div
 
-                key={skill.id}
+  key={skill.id}
 
-                initial={{
-                  opacity: 0,
-                  y: reduceMotion ? 0 : 15
-                }}
+  initial={
+    reduceMotion
+      ? false
+      : { opacity: 0, y: 15 }
+  }
 
-                whileInView={{
-                  opacity: 1,
-                  y: 0
-                }}
+  whileInView={{
+    opacity: 1,
+    y: 0
+  }}
 
-                viewport={{
-                  once: true,
-                  amount: 0.1
-                }}
+  viewport={{
+    once: true,
+    amount: 0.1
+  }}
 
-                transition={{
-                  duration: 0.4
-                }}
+  transition={{
+    duration: reduceMotion ? 0 : 0.5,
+    delay: reduceMotion ? 0 : index * 0.06,
+    ease: [0.22, 1, 0.36, 1]
+  }}
 
-                className="border-b border-border"
+  className="border-b border-border"
 
-              >
+>
 
                 {/* Category heading */}
 
@@ -232,8 +209,8 @@ function Skills() {
                         }}
 
                         transition={{
-                          duration: reduceMotion ? 0 : 0.35,
-                          ease: 'easeInOut'
+                          duration: reduceMotion ? 0 : 0.4,
+                          ease: [0.22, 1, 0.36, 1]
                         }}
 
                         className="overflow-hidden"
@@ -255,50 +232,77 @@ function Skills() {
 
                           {/* Technology badges */}
 
-                          <div className="flex flex-wrap
-                                          gap-2.5">
+<div className="flex flex-wrap gap-2.5">
 
-                            {skill.technologies.map((tech) => {
+  {skill.technologies.map((tech, techIndex) => {
 
-                              const Icon = tech.icon
+    const Icon = tech.icon
 
-                              return (
+    return (
 
-                                <div
+      <motion.div
 
-                                  key={tech.name}
+        key={tech.name}
 
-                                  className="flex
-                                             items-center gap-2
-                                             border border-border
-                                             rounded-full
-                                             px-4 py-2
-                                             hover:border-heading
-                                             hover:bg-heading
-                                             hover:text-white
-                                             transition-all
-                                             duration-300
-                                             motion-safe:hover:-translate-y-0.5"
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, y: 8 }
+        }
 
-                                >
+        animate={{
+          opacity: 1,
+          y: 0
+        }}
 
-                                  <Icon size={18} />
+        transition={{
+          duration: reduceMotion ? 0 : 0.35,
+          delay: reduceMotion
+            ? 0
+            : 0.08 + techIndex * 0.04,
+          ease: [0.22, 1, 0.36, 1]
+        }}
 
-                                  <span className="font-body
-                                                   text-[13px]
-                                                   font-medium">
+      >
 
-                                    {tech.name}
+        <div
+          className="group/badge
+                     flex items-center gap-2
+                     border border-border
+                     rounded-full
+                     px-4 py-2
+                     hover:border-heading
+                     hover:bg-heading
+                     hover:text-white
+                     transition-all duration-300
+                     motion-safe:hover:-translate-y-0.5"
+        >
 
-                                  </span>
+          <Icon
+            size={18}
+            aria-hidden="true"
+            className="transition-transform
+                       duration-300
+                       motion-safe:group-hover/badge:scale-110"
+          />
 
-                                </div>
+          <span className="font-body
+                           text-[13px]
+                           font-medium">
 
-                              )
+            {tech.name}
 
-                            })}
+          </span>
 
-                          </div>
+        </div>
+
+      </motion.div>
+
+    )
+
+  })}
+
+</div>
 
                         </div>
 
