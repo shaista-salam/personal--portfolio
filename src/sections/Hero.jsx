@@ -320,27 +320,24 @@ function Hero() {
 
         <motion.figure
 
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 35
-          }}
+  initial={{
+    y: reduceMotion ? 0 : 20
+  }}
 
-          animate={{
-            opacity: 1,
-            y: 0
-          }}
+  animate={{
+    y: 0
+  }}
 
-          transition={{
-            duration: 0.9,
-            delay: 0.3,
-            ease: 'easeOut'
-          }}
+  transition={{
+    duration: reduceMotion ? 0 : 0.6,
+    ease: 'easeOut'
+  }}
 
-          className="group relative w-full
-                     max-w-[520px]
-                     mx-auto lg:mr-0
-                     pr-6 lg:pr-8"
-        >
+  className="group relative w-full
+             max-w-[520px]
+             mx-auto lg:mr-0
+             pr-6 lg:pr-8"
+>
 
           {/* Offset orange background */}
 
@@ -367,19 +364,36 @@ function Hero() {
                           lg:h-[clamp(430px,72svh,680px)]">
 
             <img
+  src="/images/Profile.jpg"
 
-              src="/images/Profile.jpg"
+  srcSet="
+  /images/Profile-480.webp 480w,
+  /images/Profile-640.webp 640w,
+  /images/Profile-768.webp 768w,
+  /images/Profile-1024.webp 1024w,
+  /images/Profile-1200.webp 1200w
+"
 
-              alt="Shaista Salam"
+  sizes="
+    (min-width: 1024px) min(488px, calc(40vw - 93px)),
+    min(496px, calc(100vw - 64px))
+  "
 
-              fetchPriority="high"
+  alt="Shaista Salam"
 
-              className="w-full h-full
-                         object-cover object-center
-                         transition-transform
-                         duration-700 ease-out
-                         motion-safe:group-hover:scale-[1.03]"
-            />
+  width={1200}
+  height={1600}
+
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
+
+  className="w-full h-full
+             object-cover object-center
+             transition-transform
+             duration-700 ease-out
+             motion-safe:group-hover:scale-[1.04]"
+/>
 
           </div>
 
