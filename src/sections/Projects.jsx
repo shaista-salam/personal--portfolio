@@ -55,16 +55,9 @@ function Projects() {
                           items-end justify-between
                           gap-5 mt-5">
 
-            <h2 className="font-heading font-bold
-                           text-4xl sm:text-5xl
-                           lg:text-6xl
-                           tracking-[-0.065em]
-                           leading-[1]">
-
+            <SectionHeading>
               Selected Work
-              <span className="text-primary">.</span>
-
-            </h2>
+            </SectionHeading>
 
             {/* GitHub profile */}
 
