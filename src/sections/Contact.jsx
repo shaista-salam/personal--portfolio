@@ -71,11 +71,18 @@ async function handleSubmit(event) {
 
     if (response.ok) {
 
-      setStatus('success')
+  setStatus('success')
 
-      form.reset()
+  form.reset()
 
-    } else {
+  // Track successful enquiries in Google Analytics
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'generate_lead', {
+      form_name: 'portfolio_contact'
+    })
+  }
+
+} else {
 
       const data = await response.json().catch(() => ({}))
 

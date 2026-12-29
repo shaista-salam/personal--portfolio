@@ -3,6 +3,26 @@
 
   <head>
 
+    <!-- Google Analytics -->
+<script>
+  if (window.location.hostname === 'shaista-salam.netlify.app') {
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    window.gtag('js', new Date());
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src =
+      'https://www.googletagmanager.com/gtm.js?id=GTM-NMP3D6TB';
+
+    document.head.appendChild(script);
+  }
+</script>
+
     <!-- Basic configuration -->
 
     <meta charset="UTF-8" />
