@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react'
+
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SmoothScroll from './components/SmoothScroll'
@@ -10,6 +12,22 @@ import Services from './sections/Services'
 import Contact from './sections/Contact'
 
 function App() {
+
+  // Enable Motion animations after React mounts
+
+  useLayoutEffect(() => {
+
+    const html = document.documentElement
+
+    html.setAttribute('data-app-ready', 'true')
+
+    return () => {
+
+      html.removeAttribute('data-app-ready')
+
+    }
+
+  }, [])
 
   return (
 

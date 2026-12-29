@@ -274,3 +274,12 @@
   }
 
 }
+/* ==============================
+   PRERENDER VISIBILITY FALLBACK
+================================ */
+
+html:not([data-app-ready])
+#root [style*="opacity:0.001"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
