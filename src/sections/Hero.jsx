@@ -41,14 +41,12 @@ function Hero() {
           <motion.div
 
             initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 15
-            }}
+  y: reduceMotion ? 0 : 15
+}}
 
-            animate={{
-              opacity: 1,
-              y: 0
-            }}
+animate={{
+  y: 0
+}}
 
             transition={{
               duration: 0.6,
@@ -88,14 +86,12 @@ function Hero() {
             <motion.h1
 
               initial={{
-                opacity: 0,
-                y: reduceMotion ? 0 : 40
-              }}
+  y: reduceMotion ? 0 : 40
+}}
 
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
+animate={{
+  y: 0
+}}
 
               transition={{
                 duration: 0.8,
@@ -124,14 +120,12 @@ function Hero() {
             <motion.p
 
               initial={{
-                opacity: 0,
-                y: reduceMotion ? 0 : 20
-              }}
+  y: reduceMotion ? 0 : 20
+}}
 
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
+animate={{
+  y: 0
+}}
 
               transition={{
                 duration: 0.7,
@@ -156,14 +150,12 @@ function Hero() {
 <motion.div
 
   initial={{
-    opacity: 0,
-    y: reduceMotion ? 0 : 20
-  }}
+  y: reduceMotion ? 0 : 20
+}}
 
-  animate={{
-    opacity: 1,
-    y: 0
-  }}
+animate={{
+  y: 0
+}}
 
   transition={{
     duration: 0.65,
