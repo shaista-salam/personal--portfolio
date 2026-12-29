@@ -301,14 +301,21 @@ useEffect(() => {
 >
 
             <form
-
-                    onSubmit={handleSubmit}
-
-                    aria-busy={status === 'sending'}
-
-                    className="flex flex-col gap-8"
-
-           >
+              action={formEndpoint}
+              method="post"
+              onSubmit={handleSubmit}
+              aria-busy={status === 'sending'}
+              className="flex flex-col gap-8"
+            >
+              {/* Formspree filters submissions when this field is filled. */}
+              <input
+                type="text"
+                name="_gotcha"
+                hidden
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
 
               {/* Name */}
 

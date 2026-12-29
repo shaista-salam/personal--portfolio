@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src-attr 'none'; connect-src 'self' https://formspree.io; form-action https://formspree.io https://app.netlify.com; upgrade-insecure-requests
