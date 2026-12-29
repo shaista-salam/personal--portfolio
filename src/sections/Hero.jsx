@@ -29,7 +29,7 @@ function Hero() {
                       mx-auto px-5 sm:px-8 lg:px-14
                       grid grid-cols-1
                       lg:grid-cols-[1.2fr_0.8fr]
-                      gap-12 lg:gap-10
+                      gap-8 sm:gap-12 lg:gap-10
                       items-stretch">
 
         {/* LEFT SIDE */}
@@ -81,7 +81,7 @@ function Hero() {
 
           {/* Main content */}
 
-          <div className="mt-14 lg:mt-10 lg:pb-8">
+          <div className="mt-10 sm:mt-14 lg:mt-10 lg:pb-8">
 
             {/* Name */}
 
@@ -170,9 +170,11 @@ function Hero() {
     delay: 0.65
   }}
 
-  className="flex flex-wrap items-center
-             gap-4 sm:gap-5
-             mt-8 lg:mt-9"
+  className="grid grid-cols-2
+           sm:flex sm:flex-wrap
+           items-center
+           gap-3 sm:gap-5
+           mt-7 sm:mt-8 lg:mt-9"
 
 >
 
@@ -182,14 +184,18 @@ function Hero() {
 
     href="#work"
 
-    className="group flex items-center gap-3
-               bg-heading text-white
-               px-7 py-3.5 rounded-full
-               font-medium text-sm sm:text-base
-               hover:bg-primary-hover
-               transition-all duration-300
-               motion-safe:hover:-translate-y-1
-               motion-safe:active:scale-[0.97]"
+    className="group flex items-center
+           justify-center
+           gap-2 sm:gap-3
+           bg-heading text-white
+           px-2 sm:px-7
+           py-3.5 rounded-full
+           font-medium
+           text-[13px] sm:text-base
+           hover:bg-primary-hover
+           transition-all duration-300
+           motion-safe:hover:-translate-y-1
+           motion-safe:active:scale-[0.97]"
 
   >
 
@@ -213,14 +219,19 @@ function Hero() {
 
     href="#contact"
 
-    className="group flex items-center gap-3
-               border border-heading
-               text-heading px-7 py-3.5
-               rounded-full font-medium
-               text-sm sm:text-base
-               hover:bg-heading hover:text-white
-               transition-all duration-300
-               motion-safe:hover:-translate-y-1"
+    className="group flex items-center
+           justify-center
+           gap-2 sm:gap-3
+           border border-heading
+           text-heading
+           px-2 sm:px-7
+           py-3.5 rounded-full
+           font-medium
+           text-[13px] sm:text-base
+           hover:bg-heading hover:text-white
+           transition-all duration-300
+           motion-safe:hover:-translate-y-1
+           motion-safe:active:scale-[0.97]"
 
   >
 
@@ -249,12 +260,15 @@ function Hero() {
       download="Shaista-Salam-Resume.pdf"
 
       className="group relative inline-flex
-                 items-center gap-2
-                 py-2 sm:ml-2
-                 text-sm font-medium
-                 text-heading
-                 hover:text-primary-hover
-                 transition-colors duration-300"
+           col-span-2
+           justify-self-center
+           items-center gap-2
+           py-2 sm:ml-2
+           mt-1 sm:mt-0
+           text-sm font-medium
+           text-heading
+           hover:text-primary-hover
+           transition-colors duration-300"
 
     >
 
