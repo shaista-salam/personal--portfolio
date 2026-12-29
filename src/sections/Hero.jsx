@@ -18,12 +18,13 @@ function Hero() {
   return (
 
     <section
-      id="home"
+  id="home"
 
-      className="min-h-[100svh]
-                 flex items-center
-                 pt-[100px] pb-8"
-    >
+  className="min-h-[min(100svh,1100px)]
+             lg:min-h-[100svh]
+             flex items-center
+             pt-[100px] pb-8"
+>
 
       <div className="w-full max-w-[1440px]
                       mx-auto px-5 sm:px-8 lg:px-14
