@@ -40,13 +40,13 @@
       href="/favicon.svg"
     />
 
-    <!-- Primary SEO -->
+        <!-- Primary SEO -->
 
-    <title>Shaista Salam | Web Development, App Development &amp; Video Production</title>
+    <title>Shaista Salam | Full-Stack Developer in Kochi, India</title>
 
     <meta
       name="description"
-      content="Shaista Salam is a full-stack developer based in Kochi, India, offering website development, app development and video production services. Explore my work."
+      content="Shaista Salam is a full-stack developer and Computer Science student in Kochi, India. Explore projects, technical skills, web development and app development services."
     />
 
     <meta
@@ -56,7 +56,14 @@
 
     <meta
       name="robots"
-      content="index, follow"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <!-- Canonical URL -->
+
+    <link
+      rel="canonical"
+      href="https://shaista-salam.netlify.app/"
     />
 
     <!-- Browser theme -->
@@ -66,7 +73,7 @@
       content="#f5f2eb"
     />
 
-    <!-- Open Graph metadata -->
+    <!-- Open Graph -->
 
     <meta
       property="og:type"
@@ -79,21 +86,51 @@
     />
 
     <meta
+      property="og:url"
+      content="https://shaista-salam.netlify.app/"
+    />
+
+    <meta
       property="og:title"
-      content="Shaista Salam | Web Development, App Development &amp; Video Production"
+      content="Shaista Salam | Full-Stack Developer"
     />
 
     <meta
       property="og:description"
-      content="Explore my projects, technical skills and services in website development, app development and video production."
+      content="Explore my projects, technical skills and professional services in website development, app development and video production."
     />
+
+    <meta
+      property="og:image"
+      content="https://shaista-salam.netlify.app/images/og-image.png"
+    />
+
+    <meta
+      property="og:image:width"
+      content="1200"
+    />
+
+    <meta
+      property="og:image:height"
+      content="630"
+    />
+
+    <meta
+      property="og:image:type"
+      content="image/png"
+    />
+
+    <meta
+  property="og:image:alt"
+  content="Shaista Salam - Full-Stack Developer based in Kochi, India"
+/>
 
     <meta
       property="og:locale"
       content="en_IN"
     />
 
-    <!-- X / Twitter metadata -->
+    <!-- X / Twitter -->
 
     <meta
       name="twitter:card"
@@ -102,51 +139,90 @@
 
     <meta
       name="twitter:title"
-      content="Shaista Salam | Web Development, App Development &amp; Video Production"
+      content="Shaista Salam | Full-Stack Developer"
     />
 
     <meta
       name="twitter:description"
-      content="Full-stack developer based in Kochi, India. Explore my projects, skills and professional services."
+      content="Full-stack developer based in Kochi, India. Explore my projects, technical skills and professional services."
     />
+
+    <meta
+      name="twitter:image"
+      content="https://shaista-salam.netlify.app/images/og-image.png"
+    />
+
+    <meta
+  name="twitter:image:alt"
+  content="Shaista Salam - Full-Stack Developer"
+/>
 
     <!-- Structured data -->
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Shaista Salam",
-        "jobTitle": "Full-Stack Developer",
-        "description": "Computer Science and Engineering student and full-stack developer based in Kochi, India.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Kochi",
-          "addressRegion": "Kerala",
-          "addressCountry": "IN"
-        },
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Jain University, Kochi"
-        },
-        "knowsAbout": [
-          "Full-Stack Development",
-          "Website Development",
-          "App Development",
-          "Video Production",
-          "React",
-          "Node.js",
-          "JavaScript",
-          "Database Management",
-          "Internet of Things"
-        ],
-        "sameAs": [
-          "https://github.com/shaista-salam",
-          "https://www.linkedin.com/in/shaista-7z/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://shaista-salam.netlify.app/#website",
+            "url": "https://shaista-salam.netlify.app/",
+            "name": "Shaista Salam",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://shaista-salam.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://shaista-salam.netlify.app/#webpage",
+            "url": "https://shaista-salam.netlify.app/",
+            "name": "Shaista Salam | Full-Stack Developer in Kochi, India",
+            "isPartOf": {
+              "@id": "https://shaista-salam.netlify.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://shaista-salam.netlify.app/#person"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://shaista-salam.netlify.app/#person",
+            "name": "Shaista Salam",
+            "url": "https://shaista-salam.netlify.app/",
+            "image": "https://shaista-salam.netlify.app/images/Profile-1200.webp",
+            "jobTitle": "Full-Stack Developer",
+            "description": "Computer Science and Engineering student and full-stack developer based in Kochi, India.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kochi",
+              "addressRegion": "Kerala",
+              "addressCountry": "IN"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Jain University, Kochi"
+            },
+            "knowsAbout": [
+              "Full-Stack Development",
+              "Website Development",
+              "App Development",
+              "React",
+              "Node.js",
+              "JavaScript",
+              "Database Management",
+              "Internet of Things",
+              "Video Production"
+            ],
+            "sameAs": [
+              "https://github.com/shaista-salam",
+              "https://www.linkedin.com/in/shaista-7z/"
+            ]
+          }
         ]
       }
     </script>
-
   </head>
 
   <body>
