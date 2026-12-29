@@ -39,65 +39,163 @@ function Navbar() {
 
   // Detect scrolling and active section
 
-  useEffect(() => {
+  // Optimized scroll detection and active section tracking
 
-    const sections = [
-      'home',
-      'about',
-      'skills',
-      'work',
-      'services',
-      'contact'
-    ]
+useEffect(() => {
 
-    function handleScroll() {
+  const sectionIds = [
+    'home',
+    'about',
+    'skills',
+    'work',
+    'services',
+    'contact'
+  ]
 
-      setIsScrolled(window.scrollY > 100)
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean)
 
-      let current = 'home'
+  let sectionPositions = []
+  let pageHeight = 0
+  let frameId = null
 
-      sections.forEach((id) => {
+  let previousScrolled = null
+  let previousSection = null
 
-        const section = document.getElementById(id)
+  // Calculate section positions only when layout changes
 
-        if (
-          section &&
-          section.getBoundingClientRect().top <= 140
-        ) {
-          current = id
-        }
+  function updatePositions() {
 
-      })
+    sectionPositions = sections.map((section) => {
 
-      const reachedBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5
+      let top = 0
+      let element = section
 
-      if (reachedBottom) {
-        current = 'contact'
+      while (element) {
+        top += element.offsetTop
+        element = element.offsetParent
       }
+
+      return {
+        id: section.id,
+        top
+      }
+
+    })
+
+    pageHeight = document.documentElement.scrollHeight
+
+    updateScroll()
+
+  }
+
+  // Update navbar only when necessary
+
+  function updateScroll() {
+
+    const scrollY = window.scrollY
+
+    const scrolled = scrollY > 100
+
+    if (scrolled !== previousScrolled) {
+
+      previousScrolled = scrolled
+
+      setIsScrolled(scrolled)
+
+    }
+
+    let current = 'home'
+
+    for (let i = sectionPositions.length - 1; i >= 0; i--) {
+
+      if (scrollY + 140 >= sectionPositions[i].top) {
+
+        current = sectionPositions[i].id
+
+        break
+
+      }
+
+    }
+
+    const reachedBottom =
+      window.innerHeight + scrollY >= pageHeight - 5
+
+    if (reachedBottom) {
+
+      current = 'contact'
+
+    }
+
+    if (current !== previousSection) {
+
+      previousSection = current
 
       setActiveSection(current)
 
     }
 
-    handleScroll()
+  }
 
-    window.addEventListener('scroll', handleScroll, {
-      passive: true
+  // Synchronize scroll updates with browser frames
+
+  function handleScroll() {
+
+    if (frameId !== null) return
+
+    frameId = window.requestAnimationFrame(() => {
+
+      updateScroll()
+
+      frameId = null
+
     })
 
-    window.addEventListener('resize', handleScroll)
+  }
 
-    return () => {
+  // Monitor layout changes, including skill accordions
 
-      window.removeEventListener('scroll', handleScroll)
+  const resizeObserver = new ResizeObserver(() => {
 
-      window.removeEventListener('resize', handleScroll)
+    updatePositions()
+
+  })
+
+  sections.forEach((section) => {
+
+    resizeObserver.observe(section)
+
+  })
+
+  resizeObserver.observe(document.body)
+
+  updatePositions()
+
+  window.addEventListener('scroll', handleScroll, {
+    passive: true
+  })
+
+  window.addEventListener('resize', updatePositions)
+
+  return () => {
+
+    window.removeEventListener('scroll', handleScroll)
+
+    window.removeEventListener('resize', updatePositions)
+
+    resizeObserver.disconnect()
+
+    if (frameId !== null) {
+
+      window.cancelAnimationFrame(frameId)
 
     }
 
-  }, [])
+  }
+
+}, [])
 
   // Close mobile menu using Escape
 
